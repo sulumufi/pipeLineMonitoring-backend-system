@@ -12,17 +12,17 @@ The monitoring system is built with a modular architecture consisting of 6 main 
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                      MonitoringServer                         │
-│                    (Express REST API)                         │
+│                      MonitoringServer                        │
+│                    (Express REST API)                        │
 └────────────────────────┬─────────────────────────────────────┘
                          │ uses
                          ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                    PipelineMonitor                            │
-│              (Central orchestrator)                           │
-│  • Manages health checks                                      │
-│  • Tracks active failures                                     │
-│  • Triggers recovery                                          │
+│                    PipelineMonitor                           │
+│              (Central orchestrator)                          │
+│  • Manages health checks                                     │
+│  • Tracks active failures                                    │
+│  • Triggers recovery                                         │
 └─────┬──────────────────┬───────────────────┬─────────────────┘
       │                  │                   │
       │ uses             │ uses              │ registers
@@ -32,7 +32,7 @@ The monitoring system is built with a modular architecture consisting of 6 main 
 │   Logger   │   │  Manager     │   │  • NetworkService    │
 │            │   │              │   │  • ValidationService │
 └────────────┘   └──────────────┘   │  • DatabaseService   │
-                                     └──────────────────────┘
+                                    └─────────────────────-┘
 ```
 
 ### Component Details
